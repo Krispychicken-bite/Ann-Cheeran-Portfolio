@@ -8,7 +8,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{
   min-height:100%;
-  background:#1a050b;
+  background:#0a0a0c;
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
   color:#fdf2f4;
   -webkit-font-smoothing:antialiased;
@@ -32,7 +32,7 @@ html,body{
   .tile.dragging{cursor:grabbing;transform:translate(-50%,-50%) scale(1.2);z-index:30}
 }
 
-/* HERO BACKGROUND */
+/* HERO BACKGROUND: Clean natural photo blur with subtle vignette */
 .hero-bg{
   position:fixed;
   inset:0;
@@ -40,16 +40,17 @@ html,body{
   background-position: center 28%;
   background-size: cover;
   background-repeat: no-repeat;
-  filter: blur(8px) contrast(1.05) brightness(0.72);
+  filter: blur(8px) contrast(1.05) brightness(0.85);
   transform: scale(1.08);
-  opacity: 0.85;
+  opacity: 0.92;
   z-index: 1;
 }
 
-.ambient-glow{
+/* Neutral dark vignette for clean legibility without colored tint */
+.vignette{
   position:fixed;
   inset:0;
-  background: radial-gradient(circle at 50% 40%, rgba(168, 32, 62, 0.35) 0%, rgba(26, 5, 11, 0.88) 100%);
+  background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.2) 0%, rgba(10,10,12,0.75) 100%);
   pointer-events:none;
   z-index: 2;
 }
@@ -70,18 +71,18 @@ header{
   font-weight:700;
   letter-spacing:.14em;
   text-transform:uppercase;
-  color:#ffe4e6;
-  text-shadow:0 2px 10px rgba(0,0,0,.8);
+  color:#ffffff;
+  text-shadow:0 2px 10px rgba(0,0,0,.9);
 }
 .badge{
   font-size:10.5px;
   padding:5px 12px;
   border-radius:100px;
-  background:rgba(255,255,255,.08);
+  background:rgba(255,255,255,.1);
   backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(253,164,175,.25);
-  color:#fecdd3;
+  border:1px solid rgba(255,255,255,.2);
+  color:#e5e5ea;
   box-shadow:0 4px 16px rgba(0,0,0,.4);
 }
 
@@ -93,7 +94,7 @@ header{
   border-radius:14px;
   overflow:hidden;
   background:#1c1c1e;
-  box-shadow:0 12px 28px rgba(0,0,0,.65), 0 0 0 1.5px rgba(255,255,255,.3);
+  box-shadow:0 12px 28px rgba(0,0,0,.7), 0 0 0 1.5px rgba(255,255,255,.3);
 }
 .thumb video{
   width:100%;
@@ -117,9 +118,9 @@ header{
   gap:3px;
   color:#fff;
   letter-spacing:.04em;
-  border:1px solid rgba(255,255,255,.2);
+  border:1px solid rgba(255,255,255,.25);
 }
-.thumb .play-pill::before{content:"▶";font-size:7px;color:#ff375f}
+.thumb .play-pill::before{content:"▶";font-size:7px;color:#0071e3}
 
 .caption{
   display:block;
@@ -127,7 +128,7 @@ header{
   font-size:10.5px;
   font-weight:700;
   letter-spacing:.04em;
-  color:#ffe4e6;
+  color:#ffffff;
   text-transform:uppercase;
   text-shadow:0 2px 8px rgba(0,0,0,.95), 0 0 2px #000;
   line-height:1.25;
@@ -135,14 +136,14 @@ header{
 .role-sub{
   display:block;
   font-size:9px;
-  color:#fda4af;
+  color:#d1d5db;
   font-weight:500;
   margin-top:2px;
   letter-spacing:.02em;
   text-shadow:0 1px 6px rgba(0,0,0,.9);
 }
 
-/* macOS Frosted Glass Dock */
+/* macOS Frosted Glass Dock (Clean Dark Glass) */
 .dock{
   position:fixed;
   bottom:16px;
@@ -152,11 +153,11 @@ header{
   gap:12px;
   padding:8px 14px;
   border-radius:22px;
-  background:rgba(43, 8, 18, 0.72);
+  background:rgba(20, 20, 24, 0.72);
   backdrop-filter:blur(28px);
   -webkit-backdrop-filter:blur(28px);
-  border:1px solid rgba(251, 113, 133, 0.32);
-  box-shadow:0 16px 40px rgba(0,0,0,.6), 0 0 25px rgba(168,32,62,.3);
+  border:1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:0 16px 40px rgba(0,0,0,.6);
   z-index:30;
   max-width:92vw;
 }
@@ -189,14 +190,14 @@ header{
   display: none;
   position: absolute;
   top: -30px;
-  background: rgba(18, 2, 8, 0.94);
-  color: #ffe4e6;
+  background: rgba(10, 10, 12, 0.94);
+  color: #ffffff;
   padding: 3px 8px;
   border-radius: 6px;
   font-size: 10px;
   font-weight: 600;
   white-space: nowrap;
-  border: 1px solid rgba(251,113,133,.3);
+  border: 1px solid rgba(255,255,255,.2);
 }
 .dock-item:hover span {
   display: block;
@@ -206,7 +207,7 @@ header{
 .modal-overlay{
   position:fixed;
   inset:0;
-  background:rgba(15,2,6,.8);
+  background:rgba(0,0,0,.75);
   backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
   z-index:50;
@@ -219,10 +220,10 @@ header{
 .win{
   width:min(840px,96vw);
   max-height:90vh;
-  background:rgba(28, 6, 13, 0.96);
-  border:1px solid rgba(251, 113, 133, 0.32);
+  background:rgba(22, 22, 26, 0.96);
+  border:1px solid rgba(255, 255, 255, 0.16);
   border-radius:18px;
-  box-shadow:0 30px 90px rgba(0,0,0,.9), 0 0 45px rgba(168,32,62,.3);
+  box-shadow:0 30px 90px rgba(0,0,0,.9);
   display:flex;
   flex-direction:column;
   overflow:hidden;
@@ -242,26 +243,26 @@ header{
 .btn-close{background:#ff5f57}
 .btn-min{background:#febc2e}
 .btn-max{background:#28c840}
-.win-title{margin:0 auto;font-size:12px;font-weight:600;letter-spacing:.05em;color:#fda4af}
+.win-title{margin:0 auto;font-size:12px;font-weight:600;letter-spacing:.05em;color:#9ca3af}
 
 .win-content{padding:22px;overflow-y:auto;display:grid;grid-template-columns:1.1fr 1.4fr;gap:22px}
 .video-frame{width:100%;aspect-ratio:9/16;max-height:480px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 12px 32px rgba(0,0,0,.6)}
 .video-frame video{width:100%;height:100%;object-fit:contain}
 
 .details h2{font-size:22px;font-weight:700;margin-bottom:6px;color:#fff}
-.category{display:inline-block;color:#fb7185;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-.synopsis{font-size:13px;line-height:1.6;color:#fecdd3;margin-bottom:16px}
+.category{display:inline-block;color:#38bdf8;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.synopsis{font-size:13px;line-height:1.6;color:#e5e7eb;margin-bottom:16px}
 
-.metrics-card{background:rgba(255,255,255,.04);border:1px solid rgba(251,113,133,.2);border-radius:12px;padding:14px;margin-bottom:16px}
-.metrics-header{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#fda4af;margin-bottom:10px;font-weight:700}
+.metrics-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;margin-bottom:16px}
+.metrics-header{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#9ca3af;margin-bottom:10px;font-weight:700}
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat-item{background:rgba(255,255,255,.04);padding:10px;border-radius:8px;text-align:center;border:1px solid rgba(255,255,255,.06)}
 .stat-val{font-size:20px;font-weight:700;color:#fff;display:block}
-.stat-lbl{font-size:9.5px;color:#f43f5e;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;font-weight:600}
+.stat-lbl{font-size:9.5px;color:#38bdf8;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;font-weight:600}
 
-.tag-header{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#fda4af;margin-bottom:8px;font-weight:700}
+.tag-header{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#9ca3af;margin-bottom:8px;font-weight:700}
 .tag-list{display:flex;flex-wrap:wrap;gap:6px}
-.tag{background:rgba(251,113,133,.15);color:#fecdd3;font-size:10.5px;font-weight:500;padding:4px 9px;border-radius:20px;border:1px solid rgba(251,113,133,.25)}
+.tag{background:rgba(255,255,255,.08);color:#e5e7eb;font-size:10.5px;font-weight:500;padding:4px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.14)}
 
 /* MOBILE SCREEN ADJUSTMENTS (<= 768px: Phone portrait) */
 @media(max-width:768px){
@@ -274,10 +275,10 @@ header{
     position:sticky;
     top:0;
     padding:14px 16px;
-    background:rgba(26,5,11,.75);
+    background:rgba(10,10,12,.8);
     backdrop-filter:blur(20px);
     -webkit-backdrop-filter:blur(20px);
-    border-bottom:1px solid rgba(251,113,133,.18);
+    border-bottom:1px solid rgba(255,255,255,.1);
   }
   .badge{display:none}
   
@@ -316,7 +317,7 @@ header{
 
 <!-- BLURRED PORTRAIT WALLPAPER -->
 <div class="hero-bg" id="heroBg"></div>
-<div class="ambient-glow"></div>
+<div class="vignette"></div>
 
 <header>
   <div class="brand">Ann Cheeran</div>
@@ -556,7 +557,6 @@ const campaigns = [
 ];
 
 const desk = document.getElementById("desk");
-const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
 campaigns.forEach(c => {
   const tile = document.createElement("div");
@@ -586,7 +586,6 @@ campaigns.forEach(c => {
 
   // Pointer drag logic
   tile.onpointerdown = e => {
-    // On phones (<=768px), don't capture pointer to allow natural page scrolling
     if (window.innerWidth <= 768) return;
     tile.setPointerCapture(e.pointerId);
     tile.classList.add("dragging");
@@ -608,16 +607,12 @@ campaigns.forEach(c => {
     tile.classList.remove("dragging");
   };
 
-  // TOUCH & IPAD FIX: 
-  // Mobile/iPad devices don't trigger native 'dblclick' reliably due to iOS zoom gestures.
-  // Tap triggers modal directly if user didn't drag.
   tile.onclick = () => {
     if (!moved) {
       openCaseStudy(c);
     }
   };
 
-  // Fallback for desktop mouse double-click
   tile.ondblclick = () => openCaseStudy(c);
 
   desk.appendChild(tile);
@@ -654,7 +649,7 @@ function openCaseStudy(c) {
       </div>
 
       <div class="metrics-header">Highlights</div>
-      <ul style="margin-left:18px;margin-bottom:18px;font-size:12.5px;color:#fecdd3;line-height:1.6">
+      <ul style="margin-left:18px;margin-bottom:18px;font-size:12.5px;color:#e5e7eb;line-height:1.6">
         ${c.prHighlights.map(h => `<li>${h}</li>`).join("")}
       </ul>
 
@@ -672,10 +667,10 @@ function openAbout() {
   modalBody.innerHTML = `
     <div style="grid-column: 1 / -1; max-width: 600px; margin: 0 auto; text-align: center; padding: 10px 0;">
       <h2 style="font-size:24px;margin-bottom:10px;color:#fff">Ann Cheeran</h2>
-      <p style="color:#fb7185;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px">
+      <p style="color:#38bdf8;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px">
         Creator // Dancer & Theatre Artist // FY BMM @ St. Xavier’s
       </p>
-      <p style="font-size:13.5px;line-height:1.7;color:#fecdd3;margin-bottom:20px">
+      <p style="font-size:13.5px;line-height:1.7;color:#e5e7eb;margin-bottom:20px">
         First-year Bachelor of Mass Media (BMM) student at St. Xavier’s College, Mumbai, working at the intersection of digital storytelling, movement, and visual culture. As a dancer, theatre artist, and creator, I view every reel, stage set, and campaign as an act of creative direction—driven by an enduring curiosity for art, visual design, animation, and modern marketing.
       </p>
       <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px">
@@ -696,10 +691,10 @@ function openStats() {
   modalBody.innerHTML = `
     <div style="grid-column: 1 / -1; padding: 6px 0;">
       <h2 style="font-size:22px;margin-bottom:6px;color:#fff">Annual PR & Engagement Performance</h2>
-      <p style="color:#fda4af;font-size:13px;margin-bottom:18px">Aggregated metrics across artist tours, music festival drops, and gallery showcases.</p>
+      <p style="color:#9ca3af;font-size:13px;margin-bottom:18px">Aggregated metrics across artist tours, music festival drops, and gallery showcases.</p>
       <div class="stat-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:20px">
-        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:26px;color:#fb7185">1.5M+</span><span class="stat-lbl">Total Reach</span></div>
-        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:26px;color:#f43f5e">41.4%</span><span class="stat-lbl">Avg. Engagement</span></div>
+        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:26px;color:#38bdf8">1.5M+</span><span class="stat-lbl">Total Reach</span></div>
+        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:26px;color:#34c759">41.4%</span><span class="stat-lbl">Avg. Engagement</span></div>
       </div>
     </div>
   `;
@@ -711,10 +706,10 @@ function openContact() {
   modalBody.innerHTML = `
     <div style="grid-column: 1 / -1; max-width: 500px; margin: 0 auto; text-align: center; padding: 10px 0;">
       <h2 style="font-size:24px;margin-bottom:10px;color:#fff">LET'S TALK</h2>
-      <p style="color:#fecdd3;font-size:13px;line-height:1.6;margin-bottom:18px">Available for collaborations and creative direction. Your next PR win starts here.</p>
-      <p style="font-size:15px;color:#fb7185;font-weight:600;margin-bottom:8px"><a href="mailto:annjoshy31@gmail.com" style="color:#fb7185;text-decoration:none">contact@anncheeran.com</a></p>
-      <p style="font-size:15px;color:#fb7185;font-weight:600;margin-bottom:8px"><a href="tel:+918086045407" style="color:#fb7185;text-decoration:none">+91 8086045407</a></p>
-      <p style="font-size:13px;color:#fda4af">Direct Instagram: <a href="https://instagram.com/ann_cheeran" target="_blank" style="color:#fff">@ann_cheeran</a></p>
+      <p style="color:#e5e7eb;font-size:13px;line-height:1.6;margin-bottom:18px">Available for collaborations and creative direction. Your next PR win starts here.</p>
+      <p style="font-size:15px;color:#38bdf8;font-weight:600;margin-bottom:8px"><a href="mailto:annjoshy31@gmail.com" style="color:#38bdf8;text-decoration:none">contact@anncheeran.com</a></p>
+      <p style="font-size:15px;color:#38bdf8;font-weight:600;margin-bottom:8px"><a href="tel:+918086045407" style="color:#38bdf8;text-decoration:none">+91 8086045407</a></p>
+      <p style="font-size:13px;color:#9ca3af">Direct Instagram: <a href="https://instagram.com/ann_cheeran" target="_blank" style="color:#fff">@ann_cheeran</a></p>
     </div>
   `;
   modal.classList.add("open");
