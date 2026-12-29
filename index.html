@@ -2,12 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ann Cheeran Portfolio</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#ececed;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:#1d1d1f}
+html,body{
+  min-height:100%;
+  background:#1a050b;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+  color:#fdf2f4;
+  -webkit-font-smoothing:antialiased;
+}
 
+/* DESKTOP & LARGE IPAD LANDSCAPE DEFAULT */
+@media(min-width:769px){
+  html,body{height:100%;overflow:hidden}
+  #desk{position:fixed;inset:0;z-index:10}
+  .tile{
+    position:absolute;
+    width:120px;
+    cursor:pointer;
+    user-select:none;
+    touch-action:none;
+    transition:transform .2s cubic-bezier(.2,.8,.2,1);
+    text-align:center;
+    transform:translate(-50%,-50%);
+  }
+  .tile:hover{transform:translate(-50%,-50%) scale(1.14);z-index:25}
+  .tile.dragging{cursor:grabbing;transform:translate(-50%,-50%) scale(1.2);z-index:30}
+}
+
+/* HERO BACKGROUND */
 .hero-bg{
   position:fixed;
   inset:0;
@@ -15,18 +40,26 @@ html,body{height:100%;overflow:hidden;background:#ececed;font-family:-apple-syst
   background-position: center 28%;
   background-size: cover;
   background-repeat: no-repeat;
-  filter: blur(3px) brightness(0.8);
+  filter: blur(8px) contrast(1.05) brightness(0.72);
   transform: scale(1.08);
-  opacity: 0.82;
+  opacity: 0.85;
   z-index: 1;
 }
 
-/* Top Navigation / Brand Bar */
+.ambient-glow{
+  position:fixed;
+  inset:0;
+  background: radial-gradient(circle at 50% 40%, rgba(168, 32, 62, 0.35) 0%, rgba(26, 5, 11, 0.88) 100%);
+  pointer-events:none;
+  z-index: 2;
+}
+
+/* Header */
 header{
   position:fixed;
-  top:22px;
-  left:28px;
-  right:28px;
+  top:16px;
+  left:20px;
+  right:20px;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -37,50 +70,30 @@ header{
   font-weight:700;
   letter-spacing:.14em;
   text-transform:uppercase;
-  color:#1c1c1e;
-}
-.brand span{
-  color:#8e8e93;
-  font-weight:500;
+  color:#ffe4e6;
+  text-shadow:0 2px 10px rgba(0,0,0,.8);
 }
 .badge{
-  font-size:11px;
-  padding:5px 14px;
+  font-size:10.5px;
+  padding:5px 12px;
   border-radius:100px;
-  background:rgba(255,255,255,.75);
+  background:rgba(255,255,255,.08);
   backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(0,0,0,.08);
-  color:#3a3a3c;
-  box-shadow:0 2px 12px rgba(0,0,0,.04);
+  border:1px solid rgba(253,164,175,.25);
+  color:#fecdd3;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
 }
 
-/* Desktop Canvas */
-#desk{position:fixed;inset:0;z-index:10}
-
-/* Video Tile (Scattered macOS file style) */
-.tile{
-  position:absolute;
-  width:116px;
-  cursor:grab;
-  user-select:none;
-  touch-action:none;
-  transition:transform .2s cubic-bezier(.2,.8,.2,1);
-  text-align:center;
-  transform:translate(-50%,-50%);
-}
-.tile:hover{transform:translate(-50%,-50%) scale(1.14);z-index:25}
-.tile.dragging{cursor:grabbing;transform:translate(-50%,-50%) scale(1.2);z-index:30}
-
+/* Tile Thumbnail & Captions */
 .thumb{
   position:relative;
   width:100%;
   aspect-ratio:9/16;
-  max-height:160px;
-  border-radius:12px;
+  border-radius:14px;
   overflow:hidden;
   background:#1c1c1e;
-  box-shadow:0 12px 28px rgba(0,0,0,.22), 0 0 0 1.5px rgba(255,255,255,.8);
+  box-shadow:0 12px 28px rgba(0,0,0,.65), 0 0 0 1.5px rgba(255,255,255,.3);
 }
 .thumb video{
   width:100%;
@@ -93,63 +106,66 @@ header{
   position:absolute;
   bottom:6px;
   right:6px;
-  background:rgba(0,0,0,.65);
+  background:rgba(0,0,0,.75);
   backdrop-filter:blur(8px);
   border-radius:20px;
   padding:2px 7px;
-  font-size:9px;
+  font-size:8.5px;
   font-weight:700;
   display:flex;
   align-items:center;
   gap:3px;
   color:#fff;
   letter-spacing:.04em;
+  border:1px solid rgba(255,255,255,.2);
 }
 .thumb .play-pill::before{content:"▶";font-size:7px;color:#ff375f}
 
 .caption{
   display:block;
-  margin-top:8px;
-  font-size:10px;
+  margin-top:7px;
+  font-size:10.5px;
   font-weight:700;
-  letter-spacing:.05em;
-  color:#1c1c1e;
+  letter-spacing:.04em;
+  color:#ffe4e6;
   text-transform:uppercase;
-  text-shadow:0 1px 4px rgba(255,255,255,.9);
+  text-shadow:0 2px 8px rgba(0,0,0,.95), 0 0 2px #000;
   line-height:1.25;
 }
 .role-sub{
   display:block;
-  font-size:8.5px;
-  color:#636366;
-  font-weight:600;
+  font-size:9px;
+  color:#fda4af;
+  font-weight:500;
   margin-top:2px;
   letter-spacing:.02em;
+  text-shadow:0 1px 6px rgba(0,0,0,.9);
 }
 
 /* macOS Frosted Glass Dock */
 .dock{
   position:fixed;
-  bottom:20px;
+  bottom:16px;
   left:50%;
   transform:translateX(-50%);
   display:flex;
   gap:12px;
-  padding:10px 16px;
-  border-radius:24px;
-  background:rgba(255,255,255,.68);
+  padding:8px 14px;
+  border-radius:22px;
+  background:rgba(43, 8, 18, 0.72);
   backdrop-filter:blur(28px);
   -webkit-backdrop-filter:blur(28px);
-  border:1px solid rgba(255,255,255,.85);
-  box-shadow:0 16px 42px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.06);
+  border:1px solid rgba(251, 113, 133, 0.32);
+  box-shadow:0 16px 40px rgba(0,0,0,.6), 0 0 25px rgba(168,32,62,.3);
   z-index:30;
+  max-width:92vw;
 }
 
 .dock-item {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 11px;
   background: transparent;
   padding: 0;
   display: grid;
@@ -157,29 +173,30 @@ header{
   cursor: pointer;
   transition: transform .18s cubic-bezier(.2,.8,.2,1);
   position: relative;
+  flex-shrink: 0;
 }
 .dock-item:hover {
-  transform: translateY(-8px) scale(1.22);
+  transform: translateY(-6px) scale(1.18);
 }
 .dock-item svg {
   width: 100%;
   height: 100%;
   display: block;
   border-radius: 11px;
-  box-shadow: 0 6px 14px rgba(0,0,0,.3);
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,.18));
+  box-shadow: 0 4px 12px rgba(0,0,0,.4);
 }
 .dock-item span {
   display: none;
   position: absolute;
-  top: -32px;
-  background: rgba(0,0,0,.82);
-  color: #fff;
-  padding: 3px 9px;
+  top: -30px;
+  background: rgba(18, 2, 8, 0.94);
+  color: #ffe4e6;
+  padding: 3px 8px;
   border-radius: 6px;
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
+  border: 1px solid rgba(251,113,133,.3);
 }
 .dock-item:hover span {
   display: block;
@@ -189,69 +206,109 @@ header{
 .modal-overlay{
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.45);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
+  background:rgba(15,2,6,.8);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
   z-index:50;
   display:none;
   align-items:center;
   justify-content:center;
-  padding:20px;
+  padding:16px;
 }
 .modal-overlay.open{display:flex}
 .win{
-  width:min(860px,95vw);
-  max-height:88vh;
-  background:rgba(255,255,255,.95);
-  border:1px solid rgba(255,255,255,.8);
-  border-radius:16px;
-  box-shadow:0 30px 80px rgba(0,0,0,.28);
+  width:min(840px,96vw);
+  max-height:90vh;
+  background:rgba(28, 6, 13, 0.96);
+  border:1px solid rgba(251, 113, 133, 0.32);
+  border-radius:18px;
+  box-shadow:0 30px 90px rgba(0,0,0,.9), 0 0 45px rgba(168,32,62,.3);
   display:flex;
   flex-direction:column;
   overflow:hidden;
+  color:#fdf2f4;
 }
 
 .win-bar{
   display:flex;
   gap:8px;
-  padding:14px 18px;
-  border-bottom:1px solid rgba(0,0,0,.08);
+  padding:12px 16px;
+  border-bottom:1px solid rgba(255,255,255,.08);
   align-items:center;
-  background:rgba(0,0,0,.02);
+  background:rgba(255,255,255,.02);
+  flex-shrink:0;
 }
 .win-bar i{width:12px;height:12px;border-radius:50%;cursor:pointer}
 .btn-close{background:#ff5f57}
 .btn-min{background:#febc2e}
 .btn-max{background:#28c840}
-.win-title{margin:0 auto;font-size:12px;font-weight:600;letter-spacing:.05em;color:#636366}
+.win-title{margin:0 auto;font-size:12px;font-weight:600;letter-spacing:.05em;color:#fda4af}
 
-.win-content{padding:26px;overflow-y:auto;display:grid;grid-template-columns:1.1fr 1.4fr;gap:26px}
-.video-frame{width:100%;aspect-ratio:9/16;max-height:500px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.win-content{padding:22px;overflow-y:auto;display:grid;grid-template-columns:1.1fr 1.4fr;gap:22px}
+.video-frame{width:100%;aspect-ratio:9/16;max-height:480px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 12px 32px rgba(0,0,0,.6)}
 .video-frame video{width:100%;height:100%;object-fit:contain}
 
-.details h2{font-size:23px;font-weight:700;margin-bottom:6px;color:#1c1c1e}
-.category{display:inline-block;color:#0071e3;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
-.synopsis{font-size:13.5px;line-height:1.6;color:#3a3a3c;margin-bottom:18px}
+.details h2{font-size:22px;font-weight:700;margin-bottom:6px;color:#fff}
+.category{display:inline-block;color:#fb7185;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.synopsis{font-size:13px;line-height:1.6;color:#fecdd3;margin-bottom:16px}
 
-.metrics-card{background:rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:16px;margin-bottom:18px}
-.metrics-header{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#86868b;margin-bottom:12px;font-weight:700}
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat-item{background:#fff;padding:12px;border-radius:8px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.stat-val{font-size:20px;font-weight:700;color:#1c1c1e;display:block}
-.stat-lbl{font-size:10px;color:#86868b;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.metrics-card{background:rgba(255,255,255,.04);border:1px solid rgba(251,113,133,.2);border-radius:12px;padding:14px;margin-bottom:16px}
+.metrics-header{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#fda4af;margin-bottom:10px;font-weight:700}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat-item{background:rgba(255,255,255,.04);padding:10px;border-radius:8px;text-align:center;border:1px solid rgba(255,255,255,.06)}
+.stat-val{font-size:20px;font-weight:700;color:#fff;display:block}
+.stat-lbl{font-size:9.5px;color:#f43f5e;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;font-weight:600}
 
-.tag-header{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#86868b;margin-bottom:8px;font-weight:700}
+.tag-header{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#fda4af;margin-bottom:8px;font-weight:700}
 .tag-list{display:flex;flex-wrap:wrap;gap:6px}
-.tag{background:rgba(0,0,0,.06);color:#3a3a3c;font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px}
+.tag{background:rgba(251,113,133,.15);color:#fecdd3;font-size:10.5px;font-weight:500;padding:4px 9px;border-radius:20px;border:1px solid rgba(251,113,133,.25)}
 
-/* Mobile responsive */
+/* MOBILE SCREEN ADJUSTMENTS (<= 768px: Phone portrait) */
 @media(max-width:768px){
-  html,body{overflow:auto}
-  #desk{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:80px 18px 110px}
-  .tile{position:static!important;width:100%;transform:none!important}
-  .thumb{aspect-ratio:9/14;max-height:none}
-  .win-content{grid-template-columns:1fr;gap:18px}
-  .video-frame{max-height:360px}
+  html,body{
+    height:auto;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  header{
+    position:sticky;
+    top:0;
+    padding:14px 16px;
+    background:rgba(26,5,11,.75);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(251,113,133,.18);
+  }
+  .badge{display:none}
+  
+  #desk{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:16px 14px;
+    padding:18px 16px 110px;
+    max-width:520px;
+    margin:0 auto;
+    z-index:10;
+  }
+  .tile{
+    position:static !important;
+    width:100% !important;
+    transform:none !important;
+  }
+  .thumb{aspect-ratio:9/15;max-height:none}
+  .dock{
+    bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+    gap:10px;
+    padding:8px 12px;
+  }
+  .dock-item{width:42px;height:42px}
+  .dock-item span{display:none !important}
+  
+  .modal-overlay{padding:10px}
+  .win{max-height:92vh}
+  .win-content{grid-template-columns:1fr;gap:16px;padding:16px}
+  .video-frame{max-height:300px;aspect-ratio:auto}
 }
 </style>
 </head>
@@ -259,17 +316,17 @@ header{
 
 <!-- BLURRED PORTRAIT WALLPAPER -->
 <div class="hero-bg" id="heroBg"></div>
+<div class="ambient-glow"></div>
 
 <header>
   <div class="brand">Ann Cheeran</div>
-  <div class="badge">Drag reels • Double-click for analytics</div>
+  <div class="badge">Tap or Drag reels • Tap for analytics</div>
 </header>
 
 <div id="desk"></div>
 
 <nav class="dock">
-  <!-- 1. Apple Notes App Icon (About Ann) -->
-  <button class="dock-item" onclick="openAbout()">
+  <button class="dock-item" onclick="openAbout()" aria-label="About Ann">
     <svg viewBox="0 0 100 100">
       <defs>
         <linearGradient id="notesBg" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -292,8 +349,7 @@ header{
     <span>About Ann</span>
   </button>
 
-  <!-- 2. Apple Stocks / PR Analytics App Icon (PR Reach & Growth) -->
-  <button class="dock-item" onclick="openStats()">
+  <button class="dock-item" onclick="openStats()" aria-label="PR Reach">
     <svg viewBox="0 0 100 100">
       <defs>
         <linearGradient id="stocksBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -312,8 +368,7 @@ header{
     <span>PR Reach</span>
   </button>
 
-  <!-- 3. Official Instagram App Icon -->
-  <button class="dock-item" onclick="window.open('https://instagram.com/ann_cheeran','_blank')">
+  <button class="dock-item" onclick="window.open('https://instagram.com/ann_cheeran','_blank')" aria-label="Instagram">
     <svg viewBox="0 0 100 100">
       <defs>
         <radialGradient id="igRadial" cx="30%" cy="105%" r="110%">
@@ -332,8 +387,7 @@ header{
     <span>Instagram</span>
   </button>
 
-  <!-- 4. Apple Mail App Icon (Contact / Inquiries) -->
-  <button class="dock-item" onclick="openContact()">
+  <button class="dock-item" onclick="openContact()" aria-label="Contact">
     <svg viewBox="0 0 100 100">
       <defs>
         <linearGradient id="mailBg" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -363,16 +417,12 @@ header{
 </div>
 
 <script>
-// ==========================================
-// PR CAMPAIGN & REEL DATA
-// 2 Center + 6 Outer Tiles
-// ==========================================
 const campaigns = [
   // --- 2 CENTER TILES ---
   {
     id: "festival-headline",
     title: "BudX Stage Headliner",
-    subtitle: "Festival Coverage & Live PR",
+    subtitle: "Rolling Loud India 2026",
     category: "Live Music & Creator Curation",
     src: "BudX.mp4",
     x: 44, y: 50,
@@ -390,7 +440,7 @@ const campaigns = [
     title: "Mainstage Choreography",
     subtitle: "From Rehearsal to Spotlight",
     category: "Performing Arts & Personal Expression",
-    src: "DANCE.mp4",
+    src: "Dance.mp4",
     x: 56, y: 50,
     summary: "Created a personal episodic 4-part visual diary documenting my journey through performance rehearsals, backstage prep, and final stage spotlight at St. Xavier's. Celebrated classical-contemporary movement and creative discipline through an intimate, cinematic storytelling format.",
     metrics: { reach: "424K+", engagement: "21.3%" },
@@ -505,14 +555,17 @@ const campaigns = [
   }
 ];
 
-// Render Video Tiles
 const desk = document.getElementById("desk");
+const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
 campaigns.forEach(c => {
   const tile = document.createElement("div");
   tile.className = "tile";
-  tile.style.left = c.x + "%";
-  tile.style.top = c.y + "%";
+  
+  if (window.innerWidth > 768) {
+    tile.style.left = c.x + "%";
+    tile.style.top = c.y + "%";
+  }
 
   tile.innerHTML = `
     <div class="thumb">
@@ -525,13 +578,16 @@ campaigns.forEach(c => {
 
   const vid = tile.querySelector("video");
 
-  // Hover auto-play
+  // Play preview on hover (Desktop)
   tile.onmouseenter = () => { vid.play().catch(()=>{}); };
   tile.onmouseleave = () => { vid.pause(); vid.currentTime = 0; };
 
-  // Draggable
   let startX, startY, origX, origY, moved = false;
+
+  // Pointer drag logic
   tile.onpointerdown = e => {
+    // On phones (<=768px), don't capture pointer to allow natural page scrolling
+    if (window.innerWidth <= 768) return;
     tile.setPointerCapture(e.pointerId);
     tile.classList.add("dragging");
     startX = e.clientX; startY = e.clientY;
@@ -543,7 +599,7 @@ campaigns.forEach(c => {
     if (!tile.classList.contains("dragging")) return;
     const dx = e.clientX - startX;
     const dy = e.clientY - startY;
-    if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+    if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
     tile.style.left = origX + dx + "px";
     tile.style.top = origY + dy + "px";
   };
@@ -552,11 +608,17 @@ campaigns.forEach(c => {
     tile.classList.remove("dragging");
   };
 
-  // Double click opens modal (single click on mobile screens)
-  tile.ondblclick = () => openCaseStudy(c);
+  // TOUCH & IPAD FIX: 
+  // Mobile/iPad devices don't trigger native 'dblclick' reliably due to iOS zoom gestures.
+  // Tap triggers modal directly if user didn't drag.
   tile.onclick = () => {
-    if (!moved && matchMedia("(max-width:768px)").matches) openCaseStudy(c);
+    if (!moved) {
+      openCaseStudy(c);
+    }
   };
+
+  // Fallback for desktop mouse double-click
+  tile.ondblclick = () => openCaseStudy(c);
 
   desk.appendChild(tile);
 });
@@ -592,7 +654,7 @@ function openCaseStudy(c) {
       </div>
 
       <div class="metrics-header">Highlights</div>
-      <ul style="margin-left:18px;margin-bottom:18px;font-size:12.5px;color:#3a3a3c;line-height:1.6">
+      <ul style="margin-left:18px;margin-bottom:18px;font-size:12.5px;color:#fecdd3;line-height:1.6">
         ${c.prHighlights.map(h => `<li>${h}</li>`).join("")}
       </ul>
 
@@ -608,13 +670,13 @@ function openCaseStudy(c) {
 function openAbout() {
   modalTitle.textContent = "About Ann Cheeran";
   modalBody.innerHTML = `
-    <div style="grid-column: 1 / -1; max-width: 600px; margin: 0 auto; text-align: center; padding: 20px 0;">
-      <h2 style="font-size:26px;margin-bottom:12px">Ann Cheeran</h2>
-      <p style="color:#0071e3;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px">Content Creator // Performing Artist // Media Student</p>
-      <p style="font-size:14px;line-height:1.7;color:#3a3a3c;margin-bottom:24px">
-        First-year Bachelor of Mass Media (BMM) student at St. Xavier’s College, Mumbai, working at the intersection of digital storytelling, movement, and visual culture. As a dancer, theatre artist, and creator, I view every reel, stage set, and campaign as an act of creative direction.
-        <br><br>
-        My work spans viral lifestyle and beauty transitions, backstage theatre narratives, and nocturnal city moodscapes, driven by an enduring obsession with art direction, motion design, animation, and strategic brand marketing.
+    <div style="grid-column: 1 / -1; max-width: 600px; margin: 0 auto; text-align: center; padding: 10px 0;">
+      <h2 style="font-size:24px;margin-bottom:10px;color:#fff">Ann Cheeran</h2>
+      <p style="color:#fb7185;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px">
+        Creator // Dancer & Theatre Artist // FY BMM @ St. Xavier’s
+      </p>
+      <p style="font-size:13.5px;line-height:1.7;color:#fecdd3;margin-bottom:20px">
+        First-year Bachelor of Mass Media (BMM) student at St. Xavier’s College, Mumbai, working at the intersection of digital storytelling, movement, and visual culture. As a dancer, theatre artist, and creator, I view every reel, stage set, and campaign as an act of creative direction—driven by an enduring curiosity for art, visual design, animation, and modern marketing.
       </p>
       <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px">
         <span class="tag">Digital Storytelling</span>
@@ -632,14 +694,12 @@ function openAbout() {
 function openStats() {
   modalTitle.textContent = "Annual PR Reach & Metrics Summary";
   modalBody.innerHTML = `
-    <div style="grid-column: 1 / -1; padding: 10px 0;">
-      <h2 style="font-size:22px;margin-bottom:6px">Annual PR & Engagement Performance</h2>
-      <p style="color:#86868b;font-size:13px;margin-bottom:20px">Aggregated metrics across artist tours, music festival drops, and gallery showcases.</p>
-      <div class="stat-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
-        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:24px;color:#0071e3">1.5M+</span><span class="stat-lbl">Total Reach</span></div>
-        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:24px;color:#34c759">41.4%</span><span class="stat-lbl">Avg. Engagement</span></div>
-        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:24px;color:#ff9500">49K</span><span class="stat-lbl">Saves & Shares</span></div>
-        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:24px;color:#ff2d55">100%</span><span class="stat-lbl">Organic Virality</span></div>
+    <div style="grid-column: 1 / -1; padding: 6px 0;">
+      <h2 style="font-size:22px;margin-bottom:6px;color:#fff">Annual PR & Engagement Performance</h2>
+      <p style="color:#fda4af;font-size:13px;margin-bottom:18px">Aggregated metrics across artist tours, music festival drops, and gallery showcases.</p>
+      <div class="stat-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:20px">
+        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:26px;color:#fb7185">1.5M+</span><span class="stat-lbl">Total Reach</span></div>
+        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:26px;color:#f43f5e">41.4%</span><span class="stat-lbl">Avg. Engagement</span></div>
       </div>
     </div>
   `;
@@ -649,12 +709,12 @@ function openStats() {
 function openContact() {
   modalTitle.textContent = "Inquiries & Collaborations";
   modalBody.innerHTML = `
-    <div style="grid-column: 1 / -1; max-width: 500px; margin: 0 auto; text-align: center; padding: 20px 0;">
-      <h2 style="font-size:25px;margin-bottom:10px">LET'S TALK</h2>
-      <p style="color:#3a3a3c;font-size:13.5px;line-height:1.6;margin-bottom:20px">Available for collaborations and more, Your next PR win starts here.</p>
-      <p style="font-size:15px;color:#0071e3;font-weight:600;margin-bottom:8px"><a href="mailto:annjoshy31@gmail.com" style="color:#0071e3;text-decoration:none">contact@anncheeran.com</a></p>
-      <p style="font-size:15px;color:#0071e3;font-weight:600;margin-bottom:8px"><a href="tel:+916238477323" style="color:#0071e3;text-decoration:none">+91 8086045407</a></p>
-      <p style="font-size:13px;color:#000000">Direct Instagram: <a href="https://instagram.com/ann_cheeran" target="_blank" style="color:blue">@ann_cheeran</a></p>
+    <div style="grid-column: 1 / -1; max-width: 500px; margin: 0 auto; text-align: center; padding: 10px 0;">
+      <h2 style="font-size:24px;margin-bottom:10px;color:#fff">LET'S TALK</h2>
+      <p style="color:#fecdd3;font-size:13px;line-height:1.6;margin-bottom:18px">Available for collaborations and creative direction. Your next PR win starts here.</p>
+      <p style="font-size:15px;color:#fb7185;font-weight:600;margin-bottom:8px"><a href="mailto:annjoshy31@gmail.com" style="color:#fb7185;text-decoration:none">contact@anncheeran.com</a></p>
+      <p style="font-size:15px;color:#fb7185;font-weight:600;margin-bottom:8px"><a href="tel:+918086045407" style="color:#fb7185;text-decoration:none">+91 8086045407</a></p>
+      <p style="font-size:13px;color:#fda4af">Direct Instagram: <a href="https://instagram.com/ann_cheeran" target="_blank" style="color:#fff">@ann_cheeran</a></p>
     </div>
   `;
   modal.classList.add("open");
