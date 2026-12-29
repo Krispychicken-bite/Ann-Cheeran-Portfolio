@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ann Cheeran Portfolio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#ececed;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:#1d1d1f}
+
+.hero-bg{
+  position:fixed;
+  inset:0;
+  background-image: url('ann.jpg');
+  background-position: center 28%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(3px) brightness(0.8);
+  transform: scale(1.08);
+  opacity: 0.82;
+  z-index: 1;
+}
+
+/* Top Navigation / Brand Bar */
+header{
+  position:fixed;
+  top:22px;
+  left:28px;
+  right:28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:30;
+}
+.brand{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#1c1c1e;
+}
+.brand span{
+  color:#8e8e93;
+  font-weight:500;
+}
+.badge{
+  font-size:11px;
+  padding:5px 14px;
+  border-radius:100px;
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(0,0,0,.08);
+  color:#3a3a3c;
+  box-shadow:0 2px 12px rgba(0,0,0,.04);
+}
+
+/* Desktop Canvas */
+#desk{position:fixed;inset:0;z-index:10}
+
+/* Video Tile (Scattered macOS file style) */
+.tile{
+  position:absolute;
+  width:116px;
+  cursor:grab;
+  user-select:none;
+  touch-action:none;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1);
+  text-align:center;
+  transform:translate(-50%,-50%);
+}
+.tile:hover{transform:translate(-50%,-50%) scale(1.14);z-index:25}
+.tile.dragging{cursor:grabbing;transform:translate(-50%,-50%) scale(1.2);z-index:30}
+
+.thumb{
+  position:relative;
+  width:100%;
+  aspect-ratio:9/16;
+  max-height:160px;
+  border-radius:12px;
+  overflow:hidden;
+  background:#1c1c1e;
+  box-shadow:0 12px 28px rgba(0,0,0,.22), 0 0 0 1.5px rgba(255,255,255,.8);
+}
+.thumb video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  pointer-events:none;
+  display:block;
+}
+.thumb .play-pill{
+  position:absolute;
+  bottom:6px;
+  right:6px;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(8px);
+  border-radius:20px;
+  padding:2px 7px;
+  font-size:9px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:3px;
+  color:#fff;
+  letter-spacing:.04em;
+}
+.thumb .play-pill::before{content:"▶";font-size:7px;color:#ff375f}
+
+.caption{
+  display:block;
+  margin-top:8px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.05em;
+  color:#1c1c1e;
+  text-transform:uppercase;
+  text-shadow:0 1px 4px rgba(255,255,255,.9);
+  line-height:1.25;
+}
+.role-sub{
+  display:block;
+  font-size:8.5px;
+  color:#636366;
+  font-weight:600;
+  margin-top:2px;
+  letter-spacing:.02em;
+}
+
+/* macOS Frosted Glass Dock */
+.dock{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:12px;
+  padding:10px 16px;
+  border-radius:24px;
+  background:rgba(255,255,255,.68);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 16px 42px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.06);
+  z-index:30;
+}
+
+.dock-item {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform .18s cubic-bezier(.2,.8,.2,1);
+  position: relative;
+}
+.dock-item:hover {
+  transform: translateY(-8px) scale(1.22);
+}
+.dock-item svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 11px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.3);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.18));
+}
+.dock-item span {
+  display: none;
+  position: absolute;
+  top: -32px;
+  background: rgba(0,0,0,.82);
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dock-item:hover span {
+  display: block;
+}
+
+/* Modal Window */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-overlay.open{display:flex}
+.win{
+  width:min(860px,95vw);
+  max-height:88vh;
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:16px;
+  box-shadow:0 30px 80px rgba(0,0,0,.28);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.win-bar{
+  display:flex;
+  gap:8px;
+  padding:14px 18px;
+  border-bottom:1px solid rgba(0,0,0,.08);
+  align-items:center;
+  background:rgba(0,0,0,.02);
+}
+.win-bar i{width:12px;height:12px;border-radius:50%;cursor:pointer}
+.btn-close{background:#ff5f57}
+.btn-min{background:#febc2e}
+.btn-max{background:#28c840}
+.win-title{margin:0 auto;font-size:12px;font-weight:600;letter-spacing:.05em;color:#636366}
+
+.win-content{padding:26px;overflow-y:auto;display:grid;grid-template-columns:1.1fr 1.4fr;gap:26px}
+.video-frame{width:100%;aspect-ratio:9/16;max-height:500px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.video-frame video{width:100%;height:100%;object-fit:contain}
+
+.details h2{font-size:23px;font-weight:700;margin-bottom:6px;color:#1c1c1e}
+.category{display:inline-block;color:#0071e3;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.synopsis{font-size:13.5px;line-height:1.6;color:#3a3a3c;margin-bottom:18px}
+
+.metrics-card{background:rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:16px;margin-bottom:18px}
+.metrics-header{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#86868b;margin-bottom:12px;font-weight:700}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat-item{background:#fff;padding:12px;border-radius:8px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.stat-val{font-size:20px;font-weight:700;color:#1c1c1e;display:block}
+.stat-lbl{font-size:10px;color:#86868b;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+
+.tag-header{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#86868b;margin-bottom:8px;font-weight:700}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:rgba(0,0,0,.06);color:#3a3a3c;font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px}
+
+/* Mobile responsive */
+@media(max-width:768px){
+  html,body{overflow:auto}
+  #desk{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:80px 18px 110px}
+  .tile{position:static!important;width:100%;transform:none!important}
+  .thumb{aspect-ratio:9/14;max-height:none}
+  .win-content{grid-template-columns:1fr;gap:18px}
+  .video-frame{max-height:360px}
+}
+</style>
+</head>
+<body>
+
+<!-- BLURRED PORTRAIT WALLPAPER -->
+<div class="hero-bg" id="heroBg"></div>
+
+<header>
+  <div class="brand">Ann Cheeran</div>
+  <div class="badge">Drag reels • Double-click for analytics</div>
+</header>
+
+<div id="desk"></div>
+
+<nav class="dock">
+  <!-- 1. Apple Notes App Icon (About Ann) -->
+  <button class="dock-item" onclick="openAbout()">
+    <svg viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="notesBg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fff8db"/>
+          <stop offset="100%" stop-color="#f5e18a"/>
+        </linearGradient>
+        <linearGradient id="notesHeader" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" rx="22" fill="url(#notesBg)"/>
+      <rect width="100" height="26" rx="22" fill="url(#notesHeader)"/>
+      <rect y="16" width="100" height="10" fill="#d97706"/>
+      <line x1="16" y1="42" x2="84" y2="42" stroke="#d4b46a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="16" y1="56" x2="84" y2="56" stroke="#d4b46a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="16" y1="70" x2="68" y2="70" stroke="#d4b46a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="16" y1="84" x2="52" y2="84" stroke="#d4b46a" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <span>About Ann</span>
+  </button>
+
+  <!-- 2. Apple Stocks / PR Analytics App Icon (PR Reach & Growth) -->
+  <button class="dock-item" onclick="openStats()">
+    <svg viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="stocksBg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e1e24"/>
+          <stop offset="100%" stop-color="#0a0a0d"/>
+        </linearGradient>
+        <linearGradient id="chartLine" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#10b981"/>
+          <stop offset="100%" stop-color="#34d399"/>
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" rx="22" fill="url(#stocksBg)"/>
+      <path d="M14 74 C 28 72, 34 52, 46 54 C 58 56, 64 36, 74 38 C 82 40, 84 22, 88 18" fill="none" stroke="url(#chartLine)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="88" cy="18" r="4.5" fill="#34d399"/>
+    </svg>
+    <span>PR Reach</span>
+  </button>
+
+  <!-- 3. Official Instagram App Icon -->
+  <button class="dock-item" onclick="window.open('https://instagram.com/ann_cheeran','_blank')">
+    <svg viewBox="0 0 100 100">
+      <defs>
+        <radialGradient id="igRadial" cx="30%" cy="105%" r="110%">
+          <stop offset="0%" stop-color="#fdf497"/>
+          <stop offset="10%" stop-color="#fdf497"/>
+          <stop offset="45%" stop-color="#fd5949"/>
+          <stop offset="60%" stop-color="#d6249f"/>
+          <stop offset="90%" stop-color="#285AEB"/>
+        </radialGradient>
+      </defs>
+      <rect width="100" height="100" rx="22" fill="url(#igRadial)"/>
+      <rect x="22" y="22" width="56" height="56" rx="16" fill="none" stroke="#ffffff" stroke-width="5.5"/>
+      <circle cx="50" cy="50" r="14" fill="none" stroke="#ffffff" stroke-width="5.5"/>
+      <circle cx="66" cy="34" r="3.8" fill="#ffffff"/>
+    </svg>
+    <span>Instagram</span>
+  </button>
+
+  <!-- 4. Apple Mail App Icon (Contact / Inquiries) -->
+  <button class="dock-item" onclick="openContact()">
+    <svg viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="mailBg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" rx="22" fill="url(#mailBg)"/>
+      <path d="M18 30 L50 56 L82 30" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="18" y="30" width="64" height="42" rx="6" fill="none" stroke="#ffffff" stroke-width="5.5"/>
+    </svg>
+    <span>Contact</span>
+  </button>
+</nav>
+
+<!-- Case Study Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="win">
+    <div class="win-bar">
+      <i class="btn-close" onclick="closeModal()"></i>
+      <i class="btn-min"></i>
+      <i class="btn-max"></i>
+      <span class="win-title" id="modal-title">Project Details</span>
+    </div>
+    <div class="win-content" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// PR CAMPAIGN & REEL DATA
+// 2 Center + 6 Outer Tiles
+// ==========================================
+const campaigns = [
+  // --- 2 CENTER TILES ---
+  {
+    id: "festival-headline",
+    title: "BudX Stage Headliner",
+    subtitle: "Festival Coverage & Live PR",
+    category: "Live Music & Creator Curation",
+    src: "BudX.mp4",
+    x: 44, y: 50,
+    summary: "Curated real-time festival creator coverage from the BudX stage pit, translating raw concert euphoria into a signature personal visual reel. Combined rhythm-synced pyrotechnics with late-night festival energy to position my platform at the intersection of youth music culture and live curation.",
+    metrics: { reach: "5K+", engagement: "8%" },
+    prHighlights: [
+      "Captured and edited live on-ground footage within hours of performance drop.",
+      "Organic engagement velocity triggered shares across prominent music culture accounts.",
+      "Established my feed's high-energy concert aesthetic and music curation identity."
+    ],
+    tags: ["#rollingloudindia", "#Mumbai", "#2026", "#hiphop", "#liveperformance", "#concertedit", "#gunna", "#burnaboy", "#metro", "#karanaujla", "#fireworks", "#Afro", "#concert", "#nightlife", "#trend", "#trending", "#fyp", "#edits", "#hiphopculture", "#seedhemaut"]
+  },
+  {
+    id: "dance-theatre",
+    title: "Mainstage Choreography",
+    subtitle: "From Rehearsal to Spotlight",
+    category: "Performing Arts & Personal Expression",
+    src: "DANCE.mp4",
+    x: 56, y: 50,
+    summary: "Created a personal episodic 4-part visual diary documenting my journey through performance rehearsals, backstage prep, and final stage spotlight at St. Xavier's. Celebrated classical-contemporary movement and creative discipline through an intimate, cinematic storytelling format.",
+    metrics: { reach: "424K+", engagement: "21.3%" },
+    prHighlights: [
+      "Quad-split storytelling format delivered an exceptional 84% full-watch completion rate.",
+      "Highlighted personal dedication to performing arts, dance discipline, and theater aesthetics.",
+      "Sparked high comment sentiment celebrating genuine cultural expression."
+    ],
+    tags: ["#explorepage", "#stxaviers", "#dance", "#performancefyp", "#trend", "#garba", "#ipa", "#backstage"]
+  },
+
+  // --- TOP 2 TILES ---
+  {
+    id: "kochi-biennale",
+    title: "Kochi Biennale",
+    subtitle: "Contemporary Heritage Narrative",
+    category: "Cultural Travel & Art Exploration",
+    src: "beinale.mp4",
+    x: 28, y: 20,
+    summary: "A personal heritage walkthrough across Aspinwall House and Fort Kochi waterfront installations, blending contemporary art appreciation with my personal cultural roots. Crafted with poetic framing to document the visual soul of South Asia's premier art movement.",
+    metrics: { reach: "5K+", engagement: "8%" },
+    prHighlights: [
+      "Synced traditional folk rhythms with spatial art framing, boosting full view completion to 78%.",
+      "Shared my perspective on South Asian heritage, contemporary sculpture, and historic architecture.",
+      "Garnered organic reshares across visual art enthusiasts and cultural communities."
+    ],
+    tags: ["#biennale", "#kochimuzirisbiennale", "#viral", "#trend"]
+  },
+  {
+    id: "cochin-transit",
+    title: "Transit & Departure",
+    subtitle: "Relatable Travel Lifestyle",
+    category: "Travel Lifestyle & Visual Journaling",
+    src: "pack.mp4",
+    x: 72, y: 20,
+    summary: "Documented the personal rhythm of departure—from suitcase packing and airport quietude at Cochin International to golden sunset clouds mid-flight. Framed to highlight my life in motion and the bittersweet romance of frequent regional transit.",
+    metrics: { reach: "64K+", engagement: "20%" },
+    prHighlights: [
+      "Relatable lifestyle packing and departure routine generated a 2.8x lift in direct story shares.",
+      "Paired calming travel audio with clean, minimalist airport architecture framing.",
+      "Highlighted modern commuter lifestyle, self-reliance, and effortless transit style."
+    ],
+    tags: ["#explorepage", "#student", "#travelling", "#mumbai", "#stxaviers", "#trending", "#viral", "#follow", "#fyp", "#vlogs", "#travel"]
+  },
+
+  // --- MIDDLE 2 TILES ---
+  {
+    id: "immersive-art",
+    title: "NMACC",
+    subtitle: "Curated Spatial Discovery",
+    category: "Arts, Culture & Gallery Aesthetics",
+    src: "NMACC.mp4",
+    x: 12, y: 50,
+    summary: "Documented a sensory spatial exploration through NMACC's kinetic light installations and interactive visual architecture. Curated as an artistic lifestyle vignette reflecting my personal taste in contemporary design, quiet luxury, and exhibition spaces.",
+    metrics: { reach: "13K+", engagement: "24%" },
+    prHighlights: [
+      "Aesthetic audio pairing and deliberate pacing drove a 3.2x surge in bookmark and save rates.",
+      "Reinforced personal brand alignment with cultural institutions and modern design aesthetics.",
+      "Spurred high audience direct-message volume inquiring about exhibition details."
+    ],
+    tags: ["#explorepage", "#nmacc", "#trend", "#art", "#mumbai", "#museum", "#fyp", "#viral", "#secondnature", "#trending"]
+  },
+  {
+    id: "creator-portrait",
+    title: "Transition",
+    subtitle: "Talent Aesthetic Branding",
+    category: "Talent Aesthetic & Personal Branding",
+    src: "transition.mp4",
+    x: 88, y: 50,
+    summary: "An unfiltered golden-hour portrait reel focused on natural warmth, micro-expressions, and effortless personal charm. Designed to anchor my personal identity in clean-girl aesthetics and confident, authentic creator presence.",
+    metrics: { reach: "758K+", engagement: "26%" },
+    prHighlights: [
+      "Achieved an industry-high 26% engagement rate with over 3,400 direct profile visits.",
+      "Micro-pacing and genuine smile cues drove elevated replay retention on short-form feeds.",
+      "Served as a cornerstone visual for personal style and creator identity."
+    ],
+    tags: ["#transition", "#desi", "#makeup", "#kanazhaga", "#viral", "#trend", "#fyp", "#reels", "#tamil", "#mumbai", "#tradday", "#trad", "#eyemakeup", "#saree"]
+  },
+
+  // --- BOTTOM 2 TILES ---
+  {
+    id: "bandra-worli-sea-link",
+    title: "Bandra Coastal Walk",
+    subtitle: "Urban Discovery & Mood Showcase",
+    category: "City Aesthetics & Mood Exploration",
+    src: "worli.mp4",
+    x: 28, y: 78,
+    summary: "Explored Mumbai's historic Koliwada village alleyways to uncover a hidden, uncrowded twilight vantage point facing the Bandra-Worli Sea Link. Showcased my personal eye for raw urban texture, city moodscapes, and off-the-beaten-path discovery.",
+    metrics: { reach: "36K+", engagement: "18.2%" },
+    prHighlights: [
+      "Generated high save rates as audiences bookmarked the secret location route.",
+      "Elevated moody coastal contrast and twilight hues to create viral location-curiosity.",
+      "Solidified my platform's reputation for genuine, insider city discoveries."
+    ],
+    tags: ["#explorepage", "#mumbaidiaries", "#worliseaface", "#trend", "#viral", "#travel", "#Mumbai", "#viewpoint", "#seaface"]
+  },
+  {
+    id: "mumbai-skyline-drive",
+    title: "Midnight Drive",
+    subtitle: "Nocturnal Cityscape Branding",
+    category: "Nightlife Aesthetics & Urban Moods",
+    src: "june.mp4",
+    x: 72, y: 78,
+    summary: "A personal late-night drive visual through Mumbai's illuminated high-rises and sea-breeze coastline, set to moody synth-pop rhythms. A visual love letter capturing my deep connection with nocturnal city life, introspective moments, and metropolitan freedom.",
+    metrics: { reach: "13K+", engagement: "23.8%" },
+    prHighlights: [
+      "Seamless car-to-skyline motion capture optimized for endless looping replay metrics.",
+      "Paired relatable late-night text overlays that sparked high quote-share resonance.",
+      "Widely reshared as the quintessential aesthetic expression of Mumbai late nights."
+    ],
+    tags: ["#Mumbaidiaries", "#travel", "#latenightdrive", "#fyp"]
+  }
+];
+
+// Render Video Tiles
+const desk = document.getElementById("desk");
+
+campaigns.forEach(c => {
+  const tile = document.createElement("div");
+  tile.className = "tile";
+  tile.style.left = c.x + "%";
+  tile.style.top = c.y + "%";
+
+  tile.innerHTML = `
+    <div class="thumb">
+      <video src="${c.src}" muted loop playsinline preload="metadata"></video>
+      <div class="play-pill">CASE</div>
+    </div>
+    <span class="caption">${c.title}</span>
+    <span class="role-sub">${c.subtitle}</span>
+  `;
+
+  const vid = tile.querySelector("video");
+
+  // Hover auto-play
+  tile.onmouseenter = () => { vid.play().catch(()=>{}); };
+  tile.onmouseleave = () => { vid.pause(); vid.currentTime = 0; };
+
+  // Draggable
+  let startX, startY, origX, origY, moved = false;
+  tile.onpointerdown = e => {
+    tile.setPointerCapture(e.pointerId);
+    tile.classList.add("dragging");
+    startX = e.clientX; startY = e.clientY;
+    origX = tile.offsetLeft; origY = tile.offsetTop;
+    moved = false;
+  };
+
+  tile.onpointermove = e => {
+    if (!tile.classList.contains("dragging")) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+    tile.style.left = origX + dx + "px";
+    tile.style.top = origY + dy + "px";
+  };
+
+  tile.onpointerup = () => {
+    tile.classList.remove("dragging");
+  };
+
+  // Double click opens modal (single click on mobile screens)
+  tile.ondblclick = () => openCaseStudy(c);
+  tile.onclick = () => {
+    if (!moved && matchMedia("(max-width:768px)").matches) openCaseStudy(c);
+  };
+
+  desk.appendChild(tile);
+});
+
+// Modal Dialog Handlers
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modal-title");
+const modalBody = document.getElementById("modal-body");
+
+function openCaseStudy(c) {
+  modalTitle.textContent = `${c.title} — Reel Performance`;
+  modalBody.innerHTML = `
+    <div class="video-frame">
+      <video src="${c.src}" autoplay loop controls playsinline></video>
+    </div>
+    <div class="details">
+      <span class="category">${c.category}</span>
+      <h2>${c.title}</h2>
+      <p class="synopsis">${c.summary}</p>
+
+      <div class="metrics-card">
+        <div class="metrics-header">Campaign Reach & Engagement</div>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <span class="stat-val">${c.metrics.reach}</span>
+            <span class="stat-lbl">Reach</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">${c.metrics.engagement}</span>
+            <span class="stat-lbl">Engagement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-header">Highlights</div>
+      <ul style="margin-left:18px;margin-bottom:18px;font-size:12.5px;color:#3a3a3c;line-height:1.6">
+        ${c.prHighlights.map(h => `<li>${h}</li>`).join("")}
+      </ul>
+
+      <div class="tag-header">Tags & Hashtags</div>
+      <div class="tag-list">
+        ${c.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+      </div>
+    </div>
+  `;
+  modal.classList.add("open");
+}
+
+function openAbout() {
+  modalTitle.textContent = "About Ann Cheeran";
+  modalBody.innerHTML = `
+    <div style="grid-column: 1 / -1; max-width: 600px; margin: 0 auto; text-align: center; padding: 20px 0;">
+      <h2 style="font-size:26px;margin-bottom:12px">Ann Cheeran</h2>
+      <p style="color:#0071e3;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px">Content Creator // Performing Artist // Media Student</p>
+      <p style="font-size:14px;line-height:1.7;color:#3a3a3c;margin-bottom:24px">
+        First-year Bachelor of Mass Media (BMM) student at St. Xavier’s College, Mumbai, working at the intersection of digital storytelling, movement, and visual culture. As a dancer, theatre artist, and creator, I view every reel, stage set, and campaign as an act of creative direction.
+        <br><br>
+        My work spans viral lifestyle and beauty transitions, backstage theatre narratives, and nocturnal city moodscapes, driven by an enduring obsession with art direction, motion design, animation, and strategic brand marketing.
+      </p>
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px">
+        <span class="tag">Digital Storytelling</span>
+        <span class="tag">Theatre & Stage</span>
+        <span class="tag">Choreography</span>
+        <span class="tag">Art & Animation</span>
+        <span class="tag">Brand Marketing</span>
+        <span class="tag">St. Xavier’s BMM</span>
+      </div>
+    </div>
+  `;
+  modal.classList.add("open");
+}
+
+function openStats() {
+  modalTitle.textContent = "Annual PR Reach & Metrics Summary";
+  modalBody.innerHTML = `
+    <div style="grid-column: 1 / -1; padding: 10px 0;">
+      <h2 style="font-size:22px;margin-bottom:6px">Annual PR & Engagement Performance</h2>
+      <p style="color:#86868b;font-size:13px;margin-bottom:20px">Aggregated metrics across artist tours, music festival drops, and gallery showcases.</p>
+      <div class="stat-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
+        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:24px;color:#0071e3">1.5M+</span><span class="stat-lbl">Total Reach</span></div>
+        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:24px;color:#34c759">41.4%</span><span class="stat-lbl">Avg. Engagement</span></div>
+        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:24px;color:#ff9500">49K</span><span class="stat-lbl">Saves & Shares</span></div>
+        <div class="stat-item" style="padding:16px"><span class="stat-val" style="font-size:24px;color:#ff2d55">100%</span><span class="stat-lbl">Organic Virality</span></div>
+      </div>
+    </div>
+  `;
+  modal.classList.add("open");
+}
+
+function openContact() {
+  modalTitle.textContent = "Inquiries & Collaborations";
+  modalBody.innerHTML = `
+    <div style="grid-column: 1 / -1; max-width: 500px; margin: 0 auto; text-align: center; padding: 20px 0;">
+      <h2 style="font-size:25px;margin-bottom:10px">LET'S TALK</h2>
+      <p style="color:#3a3a3c;font-size:13.5px;line-height:1.6;margin-bottom:20px">Available for collaborations and more, Your next PR win starts here.</p>
+      <p style="font-size:15px;color:#0071e3;font-weight:600;margin-bottom:8px"><a href="mailto:annjoshy31@gmail.com" style="color:#0071e3;text-decoration:none">contact@anncheeran.com</a></p>
+      <p style="font-size:15px;color:#0071e3;font-weight:600;margin-bottom:8px"><a href="tel:+916238477323" style="color:#0071e3;text-decoration:none">+91 8086045407</a></p>
+      <p style="font-size:13px;color:#000000">Direct Instagram: <a href="https://instagram.com/ann_cheeran" target="_blank" style="color:blue">@ann_cheeran</a></p>
+    </div>
+  `;
+  modal.classList.add("open");
+}
+
+function closeModal() {
+  modal.classList.remove("open");
+  const vid = modalBody.querySelector("video");
+  if (vid) vid.pause();
+}
+
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+</script>
+
+</body>
+</html>
